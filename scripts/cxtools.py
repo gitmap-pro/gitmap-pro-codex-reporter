@@ -99,6 +99,10 @@ def shell_touches(cmd):
                 a, b = int(m.group(1)), int(m.group(2))
                 if b >= a >= 1:
                     lines = [a, b]
+            # dotted-basename heuristic: separates file args from counts
+            # and flag values without a stat call in the hot hook path.
+            # The cost is missing extensionless files (Makefile, LICENSE)
+            # — a chosen miss, attention here is best-effort by design.
             files = [a for a in args if "." in a.rsplit("/", 1)[-1]]
             for f in files[:READ_FILES_CAP]:
                 out.append(("read", f, lines if len(files) == 1 else None,

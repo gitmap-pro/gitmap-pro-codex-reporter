@@ -5,8 +5,7 @@
     "hooks": [
      {
       "type": "command",
-      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py",
-      "statusMessage": "gitmap reporter"
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py"
      }
     ]
    }
@@ -16,8 +15,7 @@
     "hooks": [
      {
       "type": "command",
-      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py",
-      "statusMessage": "gitmap reporter"
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py"
      }
     ]
    }
@@ -27,8 +25,7 @@
     "hooks": [
      {
       "type": "command",
-      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py",
-      "statusMessage": "gitmap reporter"
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py"
      }
     ]
    }
@@ -38,8 +35,7 @@
     "hooks": [
      {
       "type": "command",
-      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py",
-      "statusMessage": "gitmap reporter"
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py"
      }
     ]
    }
@@ -49,8 +45,7 @@
     "hooks": [
      {
       "type": "command",
-      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py",
-      "statusMessage": "gitmap reporter"
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py"
      }
     ]
    }
@@ -60,8 +55,7 @@
     "hooks": [
      {
       "type": "command",
-      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py",
-      "statusMessage": "gitmap reporter"
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py"
      }
     ]
    }
@@ -71,8 +65,7 @@
     "hooks": [
      {
       "type": "command",
-      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py",
-      "statusMessage": "gitmap reporter"
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py"
      }
     ]
    }
@@ -82,8 +75,7 @@
     "hooks": [
      {
       "type": "command",
-      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py",
-      "statusMessage": "gitmap reporter"
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py"
      }
     ]
    }

@@ -53,6 +53,9 @@ RESOLVE_TTL_NEG = 900
 CONNECT_TIMEOUT = 3.0
 PRESENCE_TTL = 300
 PRESENCE_TTL_STOP = 120
+BEAT_MIN_INTERVAL = 120     # shell-work heartbeat throttle: Codex turns
+                            # are shell-heavy, and a long build with no
+                            # apply_patch would otherwise lapse the TTL
 
 HARNESS = "codex"
 PREFIX = "cx-"
@@ -524,7 +527,19 @@ def presence_job(payload, ctx, event):
                     actor_name=payload.get("agent_type") or "subagent",
                     parent=PREFIX + sess8(payload), meta=meta)
     if event == "PostToolUse":
-        if payload.get("tool_name") not in PATCH_TOOLS:
+        name = payload.get("tool_name")
+        if name in SHELL_TOOLS:
+            # throttled liveness beat for shell-only stretches: fork a
+            # child at most every BEAT_MIN_INTERVAL, so the common case
+            # (busy shell work between beats) stays spool-only
+            last = _load_stamp("beat", sess8(payload)).get("at", 0)
+            if time.time() - last < BEAT_MIN_INTERVAL:
+                return None
+            verb = (cxtools.command_text(payload.get("tool_input")).split()
+                    or ["shell"])[0].rsplit("/", 1)[-1]
+            return dict(base, kind="beat", ttl=PRESENCE_TTL, path="",
+                        vstr="running " + verb[:40])
+        if name not in PATCH_TOOLS:
             return None
         paths = cxtools.patch_paths(
             cxtools.patch_text(payload.get("tool_input")))
@@ -602,6 +617,9 @@ def parent():
         outs, commits = bash_events(payload, ctx)
 
     pres = presence_job(payload, ctx, event)
+    if pres and pres.get("kind") in ("start", "beat"):
+        # any beat resets the shell-work throttle, whatever triggered it
+        _write_json(_stamp("beat", s8), {"at": time.time()})
     do_flush = attention.flush_due(SPOOL_DIR, s8, event)
     if not pres and not do_flush and not outs and not commits:
         return                                   # spool-only: no fork
@@ -621,7 +639,7 @@ def purge_session_files(spool, sess8_):
     """Session over: drop its spool and its per-session caches."""
     for p in (spool, spool + ".last-flush", _meta_stamp_path(sess8_),
               _stamp("intent", sess8_), _stamp("status", sess8_),
-              _stamp("head", sess8_)):
+              _stamp("head", sess8_), _stamp("beat", sess8_)):
         try:
             os.remove(p)
         except OSError:

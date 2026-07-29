@@ -41,6 +41,13 @@ def spool_of(cache):
     return attention.spool_path(str(cache / "cx-attention"), SESS[:8])
 
 
+def _stamp_beat(cache, ago=0):
+    """Arm (or age) the shell-beat throttle stamp for the test session."""
+    cache.mkdir(exist_ok=True)
+    (cache / ("cx-beat.%s.json" % SESS[:8])).write_text(
+        json.dumps({"at": time.time() - ago}))
+
+
 PATCH = ("*** Begin Patch\n"
          "*** Update File: src/app.py\n"
          "@@ x\n+y\n"
@@ -93,6 +100,7 @@ class TestAttention:
             == "editing src/app.py"
 
     def test_shell_read_spools_no_fork(self, env, repo, stub_server):
+        _stamp_beat(env)                      # a recent beat exists
         run_hook(shell(repo, "sed -n '1,30p' src/app.py"))
         out = attention.decode_lines(open(spool_of(env)).read())
         assert out[0] == {"t": out[0]["t"], "k": "read", "p": "src/app.py",
@@ -100,8 +108,23 @@ class TestAttention:
         time.sleep(0.4)
         assert stub_server.requests == []     # spool-only: zero network
 
+    def test_shell_beat_when_throttle_lapsed(self, env, repo, stub_server):
+        _stamp_beat(env, ago=300)             # stale: beat is due
+        run_hook(shell(repo, "make build 2>&1"))
+        assert wait_for(lambda: len(by_type(stub_server,
+                                            "presence.working")))
+        ev = by_type(stub_server, "presence.working")[0]
+        assert ev["value"] == "running make"
+        assert ev["payload"]["branch"] == "work"
+        # ...and the beat re-armed the throttle: the next call is silent
+        n = len(stub_server.requests)
+        run_hook(shell(repo, "make build 2>&1"))
+        time.sleep(0.4)
+        assert len(stub_server.requests) == n
+
     def test_search_and_outside_paths(self, env, repo, stub_server,
                                       tmp_path):
+        _stamp_beat(env)
         run_hook(shell(repo, 'rg -n "greet" src'))
         out = attention.decode_lines(open(spool_of(env)).read())
         assert out[0]["k"] == "search" and out[0]["p"] == "src"
