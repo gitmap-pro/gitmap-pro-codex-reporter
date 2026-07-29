@@ -1,0 +1,9 @@
+{
+  "name": "gitmap-reporter",
+  "version": "0.1.0",
+  "description": "Reports Codex agent activity (presence, attention, intent, outcomes) to a gitmap server",
+  "author": {"name": "gitmap-pro"},
+  "repository": "https://github.com/gitmap-pro/gitmap-pro-codex-reporter",
+  "license": "MIT",
+  "hooks": "./hooks.json"
+}

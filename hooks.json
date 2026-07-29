@@ -1,0 +1,84 @@
+{
+ "hooks": {
+  "SessionStart": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py"
+     }
+    ]
+   }
+  ],
+  "UserPromptSubmit": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py"
+     }
+    ]
+   }
+  ],
+  "PostToolUse": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py"
+     }
+    ]
+   }
+  ],
+  "PermissionRequest": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py"
+     }
+    ]
+   }
+  ],
+  "Stop": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py"
+     }
+    ]
+   }
+  ],
+  "SubagentStart": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py"
+     }
+    ]
+   }
+  ],
+  "SubagentStop": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py"
+     }
+    ]
+   }
+  ],
+  "SessionEnd": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py"
+     }
+    ]
+   }
+  ]
+ }
+}

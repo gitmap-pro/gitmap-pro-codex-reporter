@@ -1,0 +1,11 @@
+{
+  "name": "gitmap-pro",
+  "owner": {"name": "gitmap-pro"},
+  "plugins": [
+    {
+      "name": "gitmap-reporter",
+      "source": "./",
+      "description": "gitmap agent reporter for Codex CLI"
+    }
+  ]
+}
