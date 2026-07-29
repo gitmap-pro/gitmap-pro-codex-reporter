@@ -1,0 +1,92 @@
+{
+ "hooks": {
+  "SessionStart": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py",
+      "statusMessage": "gitmap reporter"
+     }
+    ]
+   }
+  ],
+  "UserPromptSubmit": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py",
+      "statusMessage": "gitmap reporter"
+     }
+    ]
+   }
+  ],
+  "PostToolUse": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py",
+      "statusMessage": "gitmap reporter"
+     }
+    ]
+   }
+  ],
+  "PermissionRequest": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py",
+      "statusMessage": "gitmap reporter"
+     }
+    ]
+   }
+  ],
+  "Stop": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py",
+      "statusMessage": "gitmap reporter"
+     }
+    ]
+   }
+  ],
+  "SubagentStart": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py",
+      "statusMessage": "gitmap reporter"
+     }
+    ]
+   }
+  ],
+  "SubagentStop": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py",
+      "statusMessage": "gitmap reporter"
+     }
+    ]
+   }
+  ],
+  "SessionEnd": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"${PLUGIN_ROOT}\"/scripts/report.py",
+      "statusMessage": "gitmap reporter"
+     }
+    ]
+   }
+  ]
+ }
+}
